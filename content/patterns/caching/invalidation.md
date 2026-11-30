@@ -3,7 +3,7 @@ uid: caching-invalidation
 summary: "The document explains how to use Metalama for cache invalidation in software engineering, detailing both declarative and imperative methods, and how to force cache to refresh. It also discusses compile-time validation."
 keywords: "cache invalidation, Metalama, remove from cache, caching keys, InvalidateCache attribute, CachingServiceExtensions"
 created-date: 2024-08-04
-modified-date: 2025-11-30
+modified-date: 2026-11-30
 ---
 # Invalidating the cache
 
@@ -83,6 +83,20 @@ The following example is an update of the previous one. The `PriceCatalogue` ser
 If you want to call a method while skipping the cache, instead of calling <xref:Metalama.Patterns.Caching.CachingServiceExtensions.Invalidate*?text=_cachingService.Invalidate> and then the method, call the <xref:Metalama.Patterns.Caching.CachingServiceExtensions.Refresh*?text=_cachingService.Refresh> method. The new result of the method is stored in the cache.
 
 Contrary to <xref:Metalama.Patterns.Caching.CachingServiceExtensions.Invalidate*>, <xref:Metalama.Patterns.Caching.CachingServiceExtensions.Refresh*> causes methods in the calling context to skip the cache.
+
+## Known limitation: invalidation during the computation of a value
+
+An invalidation removes only the items that are in the cache when it runs. It doesn't affect a value that is still being computed.
+
+Consider the following sequence:
+
+1. A call to a cached method misses the cache, so the method starts to compute its value from the current data.
+2. Another thread changes the data and invalidates the method, or one of its dependencies, with <xref:Metalama.Patterns.Caching.Aspects.InvalidateCacheAttribute?text=[InvalidateCache]>, <xref:Metalama.Patterns.Caching.CachingServiceExtensions.Invalidate*>, or <xref:Metalama.Patterns.Caching.CachingServiceExtensions.InvalidateAsync*>. The cache doesn't contain the item yet, so the invalidation removes nothing.
+3. The cached method completes, and the caching service stores its value. This value was computed from the old data.
+
+The cache then returns this stale value until it expires or until the method is invalidated again. The same situation happens when an auto-reload refresh is in progress during an invalidation. When you use a distributed backend, such as Redis, or synchronize local caches with Pub/Sub, the computation and the invalidation can also run in different processes.
+
+Most caching libraries, including `IMemoryCache` and `IDistributedCache`, have the same limitation and rely on expiration to bound the time a stale value is served. For cached methods that return data that can change, set a finite absolute or sliding expiration. For details, see <xref:caching-configuration>.
 
 > [!div class="see-also"]
 > <xref:caching>
