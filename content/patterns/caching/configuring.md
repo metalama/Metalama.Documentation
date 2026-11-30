@@ -3,7 +3,7 @@ uid: caching-configuration
 summary: "The document provides instructions on configuring the Metalama caching service, detailing three methods: using custom attributes, using a fabric, and at runtime with caching profiles."
 keywords: "caching configuration, Metalama caching, caching profiles, caching options, configure caching"
 created-date: 2024-04-25
-modified-date: 2025-11-30
+modified-date: 2026-11-30
 ---
 
 # Configuring the caching service
@@ -22,6 +22,9 @@ These options can be set in three ways:
 - At run time using the <xref:Metalama.Patterns.Caching.CachingProfile> class
 
 This article describes these three approaches.
+
+> [!NOTE]
+> Set a finite expiration on cached methods whose data can change. An invalidation that runs while a value is being computed doesn't remove this value, so the expiration bounds the time during which the cache returns stale data. For details, see <xref:caching-invalidation>.
 
 ## Configuring caching with custom attributes
 
