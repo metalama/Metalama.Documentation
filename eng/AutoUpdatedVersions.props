@@ -1,12 +1,12 @@
 <Project>
   <PropertyGroup>
-    <MetalamaCompilerVersion Condition="'$(MetalamaCompilerVersion)' == ''">2027.0.8-rc</MetalamaCompilerVersion>
-    <MetalamaVersion Condition="'$(MetalamaVersion)' == ''">2027.0.12-rc</MetalamaVersion>
-    <MetalamaPremiumVersion Condition="'$(MetalamaPremiumVersion)' == ''">2027.0.12-rc</MetalamaPremiumVersion>
-    <MetalamaSamplesVersion Condition="'$(MetalamaSamplesVersion)' == ''">2027.0.12-rc</MetalamaSamplesVersion>
-    <MetalamaDocumentationReleaseVersion>2027.0.12-rc</MetalamaDocumentationReleaseVersion>
-    <MetalamaDocumentationReleaseMainVersion>2027.0.12</MetalamaDocumentationReleaseMainVersion>
-    <BackstageVersion Condition="'$(BackstageVersion)' == ''">2027.0.13-rc</BackstageVersion>
-    <MetalamaMcpVersion Condition="'$(MetalamaMcpVersion)' == ''"></MetalamaMcpVersion>
+    <MetalamaCompilerVersion Condition="'$(MetalamaCompilerVersion)' == ''">2027.0.9-rc</MetalamaCompilerVersion>
+    <MetalamaVersion Condition="'$(MetalamaVersion)' == ''">2027.0.13-rc</MetalamaVersion>
+    <MetalamaPremiumVersion Condition="'$(MetalamaPremiumVersion)' == ''">2027.0.13-rc</MetalamaPremiumVersion>
+    <MetalamaSamplesVersion Condition="'$(MetalamaSamplesVersion)' == ''">2027.0.13-rc</MetalamaSamplesVersion>
+    <MetalamaDocumentationReleaseVersion>2027.0.13-rc</MetalamaDocumentationReleaseVersion>
+    <MetalamaDocumentationReleaseMainVersion>2027.0.13</MetalamaDocumentationReleaseMainVersion>
+    <BackstageVersion Condition="'$(BackstageVersion)' == ''">2027.0.14-rc</BackstageVersion>
+    <MetalamaMcpVersion Condition="'$(MetalamaMcpVersion)' == ''">2027.0.12-rc</MetalamaMcpVersion>
   </PropertyGroup>
 </Project>
