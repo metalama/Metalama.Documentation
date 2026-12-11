@@ -159,6 +159,14 @@ object DebugBuild : BuildType({
             cleanDestination = true
             artifactRules = "+:artifacts/packages/Release/Shipping/**/*=>dependencies/Metalama.Compiler"
         }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_DebugBuild")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
+
+        artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_DebugBuild")) { 
+            cleanDestination = true
+            artifactRules = "+:artifacts/publish/private/**/*=>dependencies/Metalama.Mcp"
+        }
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaPremium_DebugBuild")) {
                  onDependencyFailure = FailureAction.FAIL_TO_START
         }
@@ -316,6 +324,14 @@ object ReleaseBuild : BuildType({
         artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaCompiler_ReleaseBuild")) { 
             cleanDestination = true
             artifactRules = "+:artifacts/packages/Release/Shipping/**/*=>dependencies/Metalama.Compiler"
+        }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_ReleaseBuild")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
+
+        artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_ReleaseBuild")) { 
+            cleanDestination = true
+            artifactRules = "+:artifacts/publish/private/**/*=>dependencies/Metalama.Mcp"
         }
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaPremium_ReleaseBuild")) {
                  onDependencyFailure = FailureAction.FAIL_TO_START
@@ -475,6 +491,14 @@ object PublicBuild : BuildType({
             cleanDestination = true
             artifactRules = "+:artifacts/packages/Release/Shipping/**/*=>dependencies/Metalama.Compiler"
         }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicBuild")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
+
+        artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicBuild")) { 
+            cleanDestination = true
+            artifactRules = "+:artifacts/publish/private/**/*=>dependencies/Metalama.Mcp"
+        }
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaPremium_PublicBuild")) {
                  onDependencyFailure = FailureAction.FAIL_TO_START
         }
@@ -608,6 +632,17 @@ object PublicDeployment : BuildType({
         artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaCompiler_PublicBuild")) { 
             cleanDestination = true
             artifactRules = "+:artifacts/packages/Release/Shipping/**/*=>dependencies/Metalama.Compiler"
+        }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicBuild")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
+
+        artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicBuild")) { 
+            cleanDestination = true
+            artifactRules = "+:artifacts/publish/private/**/*=>dependencies/Metalama.Mcp"
+        }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicDeployment")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
         }
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaPremium_PublicBuild")) {
                  onDependencyFailure = FailureAction.FAIL_TO_START
@@ -747,6 +782,14 @@ object PublicDeploymentNoDependency : BuildType({
         artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaCompiler_PublicBuild")) { 
             cleanDestination = true
             artifactRules = "+:artifacts/packages/Release/Shipping/**/*=>dependencies/Metalama.Compiler"
+        }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicBuild")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
+
+        artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicBuild")) { 
+            cleanDestination = true
+            artifactRules = "+:artifacts/publish/private/**/*=>dependencies/Metalama.Mcp"
         }
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaPremium_PublicBuild")) {
                  onDependencyFailure = FailureAction.FAIL_TO_START
