@@ -7,5 +7,6 @@
     <MetalamaDocumentationReleaseVersion>2027.0.12-rc</MetalamaDocumentationReleaseVersion>
     <MetalamaDocumentationReleaseMainVersion>2027.0.12</MetalamaDocumentationReleaseMainVersion>
     <BackstageVersion Condition="'$(BackstageVersion)' == ''">2027.0.13-rc</BackstageVersion>
+    <MetalamaMcpVersion Condition="'$(MetalamaMcpVersion)' == ''"></MetalamaMcpVersion>
   </PropertyGroup>
 </Project>
